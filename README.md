@@ -55,7 +55,34 @@ The system consists of:
 
 ## Quick Start
 
-See [docs/deployment.md](docs/deployment.md) for detailed deployment instructions.
+Choose your setup approach:
+
+- **[Quick Start Guide](docs/quick-start.md)** - Get up and running in 30 minutes
+- **[In-Depth Setup Guide](docs/setup-guide.md)** - Comprehensive setup with detailed explanations
+- **[Deployment Reference](docs/deployment.md)** - Complete deployment documentation
+
+### Fast Track (5 steps)
+
+```bash
+# 1. Clone and configure
+git clone https://github.com/ekeel/AWSTEA.git
+cd AWSTEA
+# Edit infrastructure/env.hcl with your AWS details
+
+# 2. Deploy everything
+./scripts/deploy.sh
+
+# 3. Create your first policy
+# See docs/quick-start.md for policy examples
+
+# 4. Configure IAM Identity Center
+# Add AWSTEA as custom SAML 2.0 application
+
+# 5. Test!
+# Create a test request and verify the workflow
+```
+
+For detailed step-by-step instructions, see the [Quick Start Guide](docs/quick-start.md).
 
 ## Configuration
 
