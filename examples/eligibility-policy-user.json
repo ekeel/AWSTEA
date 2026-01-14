@@ -1,0 +1,44 @@
+{
+  "id": {"S": "example-user-id"},
+  "entityType": {"S": "user"},
+  "entityId": {"S": "example-user-id"},
+  "entityName": {"S": "john.doe@example.com"},
+  "accounts": {
+    "L": [
+      {
+        "M": {
+          "id": {"S": "123456789012"},
+          "name": {"S": "Development"}
+        }
+      },
+      {
+        "M": {
+          "id": {"S": "234567890123"},
+          "name": {"S": "Staging"}
+        }
+      }
+    ]
+  },
+  "permissionSets": {
+    "L": [
+      {
+        "M": {
+          "arn": {"S": "arn:aws:sso:::permissionSet/ssoins-xxxxxxxxxxxxxxxx/ps-xxxxxxxxxxxxxxxx"},
+          "name": {"S": "PowerUserAccess"},
+          "duration": {"S": "PT1H"}
+        }
+      },
+      {
+        "M": {
+          "arn": {"S": "arn:aws:sso:::permissionSet/ssoins-xxxxxxxxxxxxxxxx/ps-yyyyyyyyyyyyyyyy"},
+          "name": {"S": "DatabaseAdministrator"},
+          "duration": {"S": "PT1H"}
+        }
+      }
+    ]
+  },
+  "maxDurationHours": {"N": "4"},
+  "approvalRequired": {"BOOL": true},
+  "createdAt": {"S": "2024-01-01T00:00:00Z"},
+  "updatedAt": {"S": "2024-01-01T00:00:00Z"}
+}

@@ -1,0 +1,33 @@
+{
+  "name": "awstea",
+  "version": "1.0.0",
+  "description": "AWS Temporary Elevated Access system",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "install:all": "npm install && npm install --workspace=backend && npm install --workspace=frontend",
+    "build": "npm run build --workspaces",
+    "build:backend": "npm run build --workspace=backend",
+    "build:frontend": "npm run build --workspace=frontend",
+    "test": "npm run test --workspaces",
+    "lint": "npm run lint --workspaces",
+    "deploy:infra": "cd infrastructure && terragrunt run-all apply",
+    "destroy:infra": "cd infrastructure && terragrunt run-all destroy"
+  },
+  "keywords": [
+    "aws",
+    "iam",
+    "identity-center",
+    "temporary-access",
+    "escalation"
+  ],
+  "author": "",
+  "license": "MIT-0",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0"
+  }
+}

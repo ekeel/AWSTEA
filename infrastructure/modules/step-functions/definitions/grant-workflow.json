@@ -1,0 +1,62 @@
+# Step Function definition for grant workflow
+{
+  "Comment": "Grant temporary access workflow",
+  "StartAt": "GrantAccess",
+  "States": {
+    "GrantAccess": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${grant_access_function_arn}",
+        "Payload": {
+          "requestId.$": "$.requestId",
+          "action": "grant",
+          "request.$": "$.request"
+        }
+      },
+      "ResultPath": "$.grantResult",
+      "Next": "WaitForDuration",
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "HandleError",
+          "ResultPath": "$.error"
+        }
+      ]
+    },
+    "WaitForDuration": {
+      "Type": "Wait",
+      "TimestampPath": "$.grantResult.Payload.endTime",
+      "Next": "RevokeAccess"
+    },
+    "RevokeAccess": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${revoke_access_function_arn}",
+        "Payload": {
+          "requestId.$": "$.requestId",
+          "action": "revoke",
+          "request.$": "$.request"
+        }
+      },
+      "ResultPath": "$.revokeResult",
+      "Next": "Success",
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "HandleError",
+          "ResultPath": "$.error"
+        }
+      ]
+    },
+    "Success": {
+      "Type": "Succeed"
+    },
+    "HandleError": {
+      "Type": "Pass",
+      "Result": "Error occurred during workflow execution",
+      "End": true
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": {"S": "example-group-id"},
+  "entityType": {"S": "group"},
+  "entityId": {"S": "example-group-id"},
+  "entityName": {"S": "DevOps-Team"},
+  "accounts": {
+    "L": [
+      {
+        "M": {
+          "id": {"S": "123456789012"},
+          "name": {"S": "Production"}
+        }
+      }
+    ]
+  },
+  "organizationalUnits": {
+    "L": [
+      {
+        "M": {
+          "id": {"S": "ou-xxxx-yyyyyyyy"},
+          "name": {"S": "Workloads"}
+        }
+      }
+    ]
+  },
+  "permissionSets": {
+    "L": [
+      {
+        "M": {
+          "arn": {"S": "arn:aws:sso:::permissionSet/ssoins-xxxxxxxxxxxxxxxx/ps-zzzzzzzzzzzzzzzz"},
+          "name": {"S": "AdministratorAccess"},
+          "duration": {"S": "PT1H"}
+        }
+      }
+    ]
+  },
+  "maxDurationHours": {"N": "2"},
+  "approvalRequired": {"BOOL": true},
+  "createdAt": {"S": "2024-01-01T00:00:00Z"},
+  "updatedAt": {"S": "2024-01-01T00:00:00Z"}
+}

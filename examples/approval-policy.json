@@ -1,0 +1,12 @@
+{
+  "id": {"S": "123456789012"},
+  "accountId": {"S": "123456789012"},
+  "approverGroupIds": {
+    "L": [
+      {"S": "approver-group-id-1"},
+      {"S": "approver-group-id-2"}
+    ]
+  },
+  "createdAt": {"S": "2024-01-01T00:00:00Z"},
+  "updatedAt": {"S": "2024-01-01T00:00:00Z"}
+}
